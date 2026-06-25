@@ -24,11 +24,10 @@ describe('Funcionalidade: Tela de formulário', () => {
         const botaoOnOff = await driver.$("~switch");
         await botaoOnOff.click();
         //Trocar para OFF
-        await browser.swipe({
-            direction: 'left',                  // Swipe from right to left
-            duration: 5000,                     // Last for 5 seconds
-            percent: 0.1,                       // Swipe 50% of the scrollableElement
-            scrollableElement: botaoOnOff,  // The element to swipe within
-        })
+        await driver.execute('mobile: swipeGesture', {
+            left: 100, top: 1200, width: 200, height: 100,
+            direction: 'left',
+            percent: 0.5
+        });
     });
-})
+});

@@ -5,7 +5,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-    await browser.relaunchActiveApp() 
+    await driver.execute('mobile: clearApp', { appId: 'com.wdiodemoapp' })
 });
 
 describe('Funcionalidade: cadastro', () => {

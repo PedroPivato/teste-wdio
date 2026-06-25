@@ -7,7 +7,7 @@ describe('Funcionalidade: login', () => {
     });
 
     afterEach(async () => {
-        await browser.relaunchActiveApp() // Reinicia o aplicativo após cada teste para garantir um estado limpo
+        await driver.execute('mobile: clearApp', { appId: 'com.wdiodemoapp' })
     });
 
     it('Deve fazer login com sucesso', async () => {

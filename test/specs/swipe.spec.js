@@ -10,11 +10,19 @@ afterEach(async () => {
 
 describe('Funcionalidade: tela de swipe', () => {
     it('Deve realizar o swipe para a esquerda', async () => {
-        await driver.swipe('left');
-    })
+        await driver.execute('mobile: swipeGesture', {
+            left: 100, top: 500, width: 800, height: 200,
+            direction: 'left',
+            percent: 0.75
+        })
+    });
 
     it('Deve realizar o swipe para baixo', async () => {
-        await driver.swipe('down');
+        await driver.execute('mobile: swipeGesture', {
+            left: 100, top: 500, width: 800, height: 200,
+            direction: 'down',
+            percent: 0.75
+        });
     });
 
     it('Deve arrastar pra cima usando coordenadas', async () => {
